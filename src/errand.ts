@@ -1,7 +1,7 @@
 // Run an errand end to end:
 //
 //   npm run errand -- "What do Lagos students say about Kuda vs OPay?" --for "Ada, UNILAG" --cap 0.03
-//   npm run errand -- "..." --for "..." --payer fake      Claude runs for real, payments are faked (no chain)
+//   npm run errand -- "..." --for "..." --payer fake      Gemini runs for real, payments are faked (no chain)
 //   npm run errand -- revoke <errandId>                   revoke a session left live by a crashed run
 //
 // With the Altana payer: grant a session key for this errand (cap, allowlist, 1-hour expiry), let the

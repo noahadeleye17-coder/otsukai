@@ -23,7 +23,7 @@ buy sells social search and comments, not general web search, so Otsukai sticks 
 1. **Pocket money.** `npm run errand` grants a fresh session key on the Altana wallet: a USD₮ spend cap equal to
    the allowance, one allowed contract call, x402 signing on USD₮ only, and a one-hour expiry. The grant is an
    onchain transaction carrying our attribution tag.
-2. **The trip.** Claude plans the errand and asks for one paid call at a time. Each call goes through the guard
+2. **The trip.** Gemini plans the errand and asks for one paid call at a time. Each call goes through the guard
    ([src/guard.ts](src/guard.ts)), which:
    - refuses any service not on the errand's list,
    - asks the service for its price first (an unpaid request answered with HTTP 402, which costs nothing),
@@ -52,11 +52,11 @@ npm run spike -- wallet           # the Altana wallet address and its balances
 ```
 
 Fill in `.env`: `ATTRIBUTION_TAG` (from `loops project get --event agents-open-for-business`) and
-`ANTHROPIC_API_KEY`. Fund the wallet with CELO (one-time KeyStore registration, ~9.1 CELO) and a little USD₮.
+`GEMINI_API_KEY` (and optionally `GEMINI_MODEL`, default `gemini-3.5-flash`). Fund the wallet with CELO (one-time KeyStore registration, ~9.1 CELO) and a little USD₮.
 
 ```sh
 npm run errand -- "What do Lagos students say about Kuda vs OPay?" --for "Ada, UNILAG" --cap 0.03
-npm run errand -- "..." --for "..." --payer fake   # Claude runs for real, payments are faked, nothing on chain
+npm run errand -- "..." --for "..." --payer fake   # Gemini runs for real, payments are faked, nothing on chain
 npm run errand -- revoke <errandId>                # revoke a key left live by a crashed run
 ```
 
@@ -73,7 +73,7 @@ npm run spike -- quote            # what a session grant would cost
 | File | What it does |
 |---|---|
 | [src/errand.ts](src/errand.ts) | The command: grant, run, revoke, report |
-| [src/agent.ts](src/agent.ts) | Claude's tool loop, one paid call per turn |
+| [src/agent.ts](src/agent.ts) | Gemini tool loop, one paid call per turn |
 | [src/guard.ts](src/guard.ts) | Allowlist, price check, cap, receipts |
 | [src/routes.ts](src/routes.ts) | The five buy services Otsukai may use |
 | [src/payer.ts](src/payer.ts) | Pays x402 with the Altana session key |

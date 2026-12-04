@@ -32,8 +32,8 @@ Never paste a key, seed or API key into chat. Wherever a secret is needed, put i
    out). After that I read our attribution tag with `loops project get`. Nothing goes on mainnet before the tag.
 2. **Confirm enrollment** (`loops enroll` is safe to re-run; it asks for your display name, plus optional location and age bracket).
 3. **GitHub:** a public repo `otsukai` under your account. Tell me the URL or let me create it with `gh`.
-4. **Anthropic API key** in `.env` as `ANTHROPIC_API_KEY` (the agent's planner and writer). Decision needed: this is
-   your own API spend, roughly cents per errand. The alternative is buy's $0.01 closed-beta LLM, which may refuse us.
+4. **Gemini API key** in `.env` as `GEMINI_API_KEY` (the agent's planner and writer). Done Fri: Noah added it; this is
+   your own API spend, roughly cents per errand.
 5. **Wallet keys:** I write a small script that generates the Altana admin key and the agent EOA key straight into
    `.env`, and prints only the public addresses. You keep `.env` backed up somewhere private.
 6. **Faucets:** claim 0.25 CELO (code PM2M4C) and 0.10 USD₮ (code QXO4ND) to the **Altana wallet address** the
@@ -75,7 +75,7 @@ Never paste a key, seed or API key into chat. Wherever a secret is needed, put i
 ## 4. The build
 
 **Stack:** Node 22 + TypeScript, `@altananetwork/sdk`, `viem`, `@x402/fetch` + `@x402/evm` (purse fallback),
-`@celo/attribution-tags@^0.5`, `@anthropic-ai/sdk` (Claude Sonnet 5.5), a tiny Hono server to view reports. No database:
+`@celo/attribution-tags@^0.5`, `@google/genai` (Gemini 3.5 Flash, set by `GEMINI_MODEL`; 3.8 Flash timed out and 3.7 Flash was overloaded on Dec 4), a tiny Hono server to view reports. No database:
 each errand is a folder `errands/<id>/` with `errand.json`, `receipts.json`, `report.html`.
 
 **Session key per errand** (`grantSession`):
@@ -96,7 +96,7 @@ built with `.extend(withAttribution(TAG))`. The first mainnet tx is verified wit
 URL, call `register(agentURI)` on `0x8004A169…a432` **from the agent wallet** (the Altana wallet via `execute`, tagged),
 read the `agentId` from the `Registered` event, add `registrations` to the file, `setAgentURI`.
 
-**Agent loop:** Claude gets the question, the allowance and a short tool list (only the allowlisted buy routes with
+**Agent loop:** Gemini gets the question, the allowance and a short tool list (only the allowlisted buy routes with
 prices). It plans, calls tools one at a time through the guard, stops when the answer is good enough or money runs
 low, then writes the answer with sources. The report shows: answer, sources (links to the Reddit/X/YouTube items),
 the receipts table with celoscan links, total spent, change left, session key status (live / revoked + tx).
@@ -118,7 +118,7 @@ gets refused.
 - Evening: guard + receipts + first full errand end to end
 
 **Sat Dec 5**
-- Morning: Claude agent loop, the three errand types, report HTML
+- Morning: Gemini agent loop, the three errand types, report HTML
 - Midday: ERC-8004 registration (tagged), revoke command, overspend refusal test
 - Afternoon/evening: first 3 real errands for named people; post 1 or 2 Altana product reviews with tx hashes
 
@@ -132,5 +132,5 @@ gets refused.
 ## 6. Decisions I need from you
 
 1. Approve the errand reframe (word on the street, video worth it, flight check) instead of grants.
-2. Anthropic API key (your spend, cents per errand) or try buy's closed-beta LLM.
+2. ~~Model key~~ Decided Fri: Gemini, with Noah's own key.
 3. OK to start the Friday spike on mainnet with faucet funds once the tag is in hand.
