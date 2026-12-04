@@ -1,0 +1,35 @@
+{
+  "name": "otsukai",
+  "version": "0.1.0",
+  "description": "Send your agent on an errand, with pocket money.",
+  "scripts": {
+    "test": "tsx --test test/*.test.ts",
+    "keys": "tsx src/keys.ts",
+    "spike": "tsx src/spike.ts",
+    "typecheck": "tsc --noEmit",
+    "errand": "tsx src/errand.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@altananetwork/sdk": "^1.2.0",
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@celo/attribution-tags": "^0.5.0",
+    "@x402/core": "^2.33.0",
+    "@x402/evm": "^2.33.0",
+    "@x402/fetch": "^2.33.0",
+    "dotenv": "^18.0.10",
+    "viem": "^2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  },
+  "private": "true",
+  "engines": {
+    "node": ">=20.12"
+  }
+}

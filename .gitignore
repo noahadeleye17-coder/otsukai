@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+.spike/
+!.env.example
+errands/*/
+!errands/.gitkeep
+*.log

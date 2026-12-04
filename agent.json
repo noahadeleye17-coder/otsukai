@@ -1,0 +1,12 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "Otsukai",
+  "description": "Send your agent on an errand, with pocket money. Otsukai takes a research question and a small allowance granted as an Altana session key on Celo, buys the searches and data it needs from services on buy over x402, and comes back with the answer, a receipt for every paid call and the change.",
+  "image": "",
+  "services": [
+    { "name": "web", "endpoint": "https://github.com/noahadeleye17-coder/otsukai" }
+  ],
+  "x402Support": true,
+  "active": true,
+  "supportedTrust": ["reputation"]
+}
